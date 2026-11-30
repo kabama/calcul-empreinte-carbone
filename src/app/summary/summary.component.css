@@ -1,0 +1,9 @@
+.summary {
+  max-width: 60rem;
+  padding-block: clamp(1.5rem, 5vw, 3rem);
+}
+
+.summary > footer {
+  color: var(--pico-muted-color);
+  text-align: right;
+}

@@ -1,0 +1,52 @@
+.home {
+  padding-block: clamp(2rem, 10vh, 6rem);
+}
+
+.welcome {
+  max-width: 42rem;
+  margin-inline: auto;
+  padding: clamp(1.5rem, 5vw, 3.5rem);
+  border: 1px solid var(--carbon-border);
+  border-radius: 1rem;
+  background-color: var(--carbon-surface);
+}
+
+.welcome h1 {
+  margin-bottom: 1rem;
+  color: var(--carbon-heading);
+  font-size: clamp(1.65rem, 4vw, 2.6rem);
+}
+
+.welcome p {
+  max-width: 46ch;
+  color: #36564a;
+}
+
+.welcome form {
+  margin-block-start: 1.5rem;
+}
+
+.welcome .form-errors p {
+  margin-block: 0.75rem 0;
+  color: #a21d29;
+}
+
+.welcome button {
+  margin-bottom: 0;
+}
+
+.welcome button:not(.outline) {
+  --pico-background-color: #216043;
+  --pico-border-color: #216043;
+  --pico-color: #fff;
+}
+
+.welcome button:not(.outline):hover {
+  --pico-background-color: #174b34;
+  --pico-border-color: #174b34;
+}
+
+.welcome button:focus-visible {
+  outline: 3px solid #216043;
+  outline-offset: 3px;
+}

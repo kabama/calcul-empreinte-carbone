@@ -1,0 +1,9 @@
+@if (utilisateurConnecte | async; as nom) {
+  <nav aria-label="Profil">
+    <ul><li><h1>Bienvenue {{ nom }}</h1></li></ul>
+    <ul>
+      <li><button class="outline" type="button" [routerLink]="['/profile', nom]">Voir mon profil</button></li>
+      <li><button class="outline" type="button" (click)="logout()">Se déconnecter</button></li>
+    </ul>
+  </nav>
+}

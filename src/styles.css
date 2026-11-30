@@ -1,1 +1,14 @@
-/* You can add global styles to this file, and also import other style files */
+@import '@picocss/pico/css/pico.min.css';
+
+:root[data-theme='light'] {
+  --carbon-surface: #f2f8f4;
+  --carbon-border: #d7e8df;
+  --carbon-heading: #173b2c;
+  --pico-h1-color: var(--carbon-heading);
+  --pico-h2-color: var(--carbon-heading);
+  --pico-primary: #216043;
+  --pico-primary-background: #216043;
+  --pico-primary-hover: #174b34;
+  --pico-primary-hover-background: #174b34;
+  --pico-primary-focus: #21604340;
+}

@@ -1,0 +1,46 @@
+<main class="container home">
+  <section class="welcome" aria-labelledby="welcome-title">
+    <h1 id="welcome-title">Bienvenue dans le calculateur d’empreinte carbone !</h1>
+    <p>Estimez les &eacute;missions de CO&#8322; de vos trajets selon la distance et le moyen de transport.</p>
+    <form (ngSubmit)="loginUser()">
+      <label for="home-login">Identifiant (3 caractères minimum)</label>
+      <input id="home-login" name="login" type="text" autocomplete="username" [(ngModel)]="login">
+
+      <label for="home-password">Mot de passe (6 caractères minimum)</label>
+      <input id="home-password" name="motDePasse" type="password" autocomplete="current-password"
+             [(ngModel)]="motDePasse">
+
+      <label for="rememberMe">
+        <input id="rememberMe" type="checkbox" name="rememberMe" [(ngModel)]="rememberMe">
+        Se souvenir de moi
+      </label>
+
+      <div class="grid">
+        <button type="submit" [disabled]="inscriptionEnCours || connexionEnCours"
+                [attr.aria-busy]="connexionEnCours">Se connecter</button>
+        <button type="button" class="outline" (click)="subscribeUser()"
+                [disabled]="inscriptionEnCours || connexionEnCours"
+                [attr.aria-busy]="inscriptionEnCours">S’enregistrer</button>
+      </div>
+    </form>
+    <div role="alert" class="form-errors">
+      @if (erreurConnexion) {
+        <p>{{ erreurConnexion }}</p>
+      }
+      @if (erreurInscription) {
+        <p>Erreur lors de l’inscription. {{ erreurInscription }}</p>
+      }
+      @if (soumissionTentee) {
+        @if (loginTropCourt) {
+          <p>L’identifiant doit contenir au moins 3 caractères.</p>
+        }
+        @if (motDePasseTropCourt) {
+          <p>Le mot de passe doit contenir au moins 6 caractères.</p>
+        }
+      }
+    </div>
+    @if (inscriptionReussie) {
+      <p role="status">Compte créé.</p>
+    }
+  </section>
+</main>

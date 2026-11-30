@@ -1,59 +1,64 @@
-# CalculEmpreinteCarbone
+﻿# Calculateur d’empreinte carbone
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 19.2.27.
+Application web qui estime les émissions de CO₂ d’un trajet en voiture, en train ou en avion. Elle permet d’enregistrer ses trajets et de consulter leur historique et le bilan cumulé.
 
-## Development server
+## Fonctionnalités
 
-To start a local development server, run:
+- Création de compte, connexion et accès au profil.
+- Saisie de la date, de la distance, du mode de transport et de la consommation pour les trajets en voiture.
+- Calcul des émissions côté serveur et enregistrement des trajets dans SQLite.
+- Consultation de l’historique et du bilan des émissions.
 
-```bash
-ng serve
-```
+Les résultats reposent sur des facteurs d’émission simplifiés et donnent un ordre de grandeur.
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+## Architecture
 
-## Code scaffolding
+| Dossier | Rôle |
+| --- | --- |
+| `src/app/home/` | Accueil, inscription et connexion |
+| `src/app/carbon-footprint/` | Formulaire de saisie et affichage des résultats |
+| `src/app/summary/` et `src/app/profile/` | Tableau de bord et profil |
+| `src/app/services/` | Appels HTTP vers l’API et gestion de l’utilisateur connecté |
+| `serveur/` | API Node.js et Express, stockage SQLite et spécification OpenAPI |
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+L’interface utilise Angular 19, TypeScript et Pico CSS. La spécification de l’API se trouve dans [serveur/openapi.json](serveur/openapi.json).
 
-```bash
-ng generate component component-name
-```
+## Lancer le projet en local
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
+Prérequis recommandés pour ce projet Angular 19 : Node.js 22 et npm. Exécuter les commandes depuis la racine du dépôt.
 
 ```bash
-ng build
+npm ci
+npm --prefix serveur ci
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
+Démarrer l’API dans un premier terminal. Elle écoute sur le port 8080 et crée `serveur/users.db` au premier démarrage.
 
 ```bash
-ng test
+npm --prefix serveur start
 ```
 
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
+Démarrer Angular dans un deuxième terminal.
 
 ```bash
-ng e2e
+npm start
 ```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+Ouvrir `http://localhost:4200`, créer un compte de démonstration, se connecter et ajouter un trajet pour voir le bilan.
 
-## Additional Resources
+Ce projet est une démonstration locale. L’authentification actuelle stocke les mots de passe en clair dans SQLite et dans le stockage du navigateur si l’option « Se souvenir de moi » est activée. Utiliser des identifiants fictifs pour la démonstration.
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+## Dépannage
+
+Si l’inscription affiche `0 Unknown Error` pour une adresse sur `localhost:8080`, vérifie que l’API Express tourne dans un terminal. Depuis la racine du projet, relance-la avec `npm --prefix serveur start`, puis réessaie l’inscription.
+
+Si PowerShell bloque l’exécution de `npm.ps1`, remplace `npm` par `npm.cmd` dans les commandes de ce guide. Par exemple, `npm.cmd --prefix serveur start` démarre l’API.
+
+## Compilation et tests
+
+```bash
+npm run build
+npm test -- --watch=false --browsers=ChromeHeadless
+```
+
+Les tests Angular utilisent Jasmine et Karma. La commande en mode headless nécessite Chrome.

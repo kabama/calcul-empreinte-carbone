@@ -1,0 +1,24 @@
+.bilan {
+  background: var(--carbon-surface);
+  border: 1px solid var(--carbon-border);
+}
+
+.bilan dt {
+  color: var(--pico-muted-color);
+}
+
+.bilan dd {
+  margin-inline-start: 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.red {
+  color: #a21d29;
+  font-weight: bold;
+}
+
+.green {
+  color: var(--pico-primary);
+  font-weight: bold;
+}

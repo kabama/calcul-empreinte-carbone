@@ -1,0 +1,51 @@
+<article>
+  <h2>Ajouter un voyage</h2>
+  <form (ngSubmit)="addVoyage()">
+    <div class="grid">
+      <div>
+        <label for="voyage-type">Type de voyage</label>
+        <select id="voyage-type" name="typeVoyage" [(ngModel)]="typeVoyage">
+          <option value="" disabled>Choisir un moyen de transport</option>
+          <option value="voiture">Voiture</option>
+          <option value="train">Train</option>
+          <option value="avion">Avion</option>
+        </select>
+      </div>
+
+      <div>
+        <label for="voyage-distance">Distance (km)</label>
+        <input id="voyage-distance" name="distanceKm" type="number" step="any" [(ngModel)]="distanceKm"
+               [attr.aria-describedby]="distanceKm === null ? 'voyage-distance-help' : null">
+        @if (distanceKm === null) {
+          <small id="voyage-distance-help">La distance est requise</small>
+        }
+      </div>
+    </div>
+
+    <div class="grid">
+      <div>
+        <label for="voyage-date">Date</label>
+        <input id="voyage-date" name="date" type="date" [(ngModel)]="date" [attr.aria-describedby]="!date ? 'voyage-date-help' : null">
+        @if (!date) {
+          <small id="voyage-date-help">La date est requise</small>
+        }
+      </div>
+
+      @if (typeVoyage === 'voiture') {
+        <div>
+          <label for="voyage-consommation">Consommation (L/100 km)</label>
+          <input id="voyage-consommation" name="consommationPour100Km" type="number" step="any"
+                 [(ngModel)]="consommationPour100Km">
+        </div>
+      }
+    </div>
+
+    <button type="submit" [disabled]="!peutAjouterVoyage" [attr.aria-busy]="enregistrementEnCours">Ajouter un voyage</button>
+  </form>
+  @if (voyageEnregistre) {
+    <p role="status">Voyage enregistré.</p>
+  }
+  @if (erreur) {
+    <p role="alert">{{ erreur }}</p>
+  }
+</article>

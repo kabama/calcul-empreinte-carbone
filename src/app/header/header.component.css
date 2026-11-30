@@ -1,0 +1,12 @@
+nav {
+  flex-wrap: wrap;
+  margin-block-end: var(--pico-spacing);
+}
+
+h1 {
+  margin-block-end: 0;
+}
+
+nav ul {
+  flex-wrap: wrap;
+}

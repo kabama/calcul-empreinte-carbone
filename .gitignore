@@ -11,6 +11,11 @@
 npm-debug.log
 yarn-error.log
 
+# Configuration locale
+.env
+.env.*
+!.env.example
+
 # IDEs and editors
 .idea/
 .project

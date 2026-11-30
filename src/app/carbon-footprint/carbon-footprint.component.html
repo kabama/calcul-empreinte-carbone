@@ -1,0 +1,74 @@
+<article class="bilan">
+  <h2>Bilan des voyages</h2>
+  @if (resumeVoyages(); as resume) {
+    <dl class="grid">
+      <div>
+        <dt>Consommation totale</dt>
+        <dd>{{ resume.litresTotaux | number:'1.2-2' }} L</dd>
+      </div>
+      <div>
+        <dt>Distance totale</dt>
+        <dd [ngClass]="{ 'red': resume.distanceTotaleKm > 500, 'green': resume.distanceTotaleKm < 100 }">
+          {{ resume.distanceTotaleKm }} km
+        </dd>
+      </div>
+      <div>
+        <dt>Consommation pour 100 km</dt>
+        <dd>{{ resume.consommationMoyenne | number:'1.2-2' }} L</dd>
+      </div>
+      <div>
+        <dt>Quantité totale de CO₂</dt>
+        <dd>{{ resume.quantiteTotaleCO2 | number:'1.2-2' }} kg</dd>
+      </div>
+    </dl>
+
+    @if (resume.consommationMoyenne > 7) {
+      <p class="red">Attention, votre consommation est élevée</p>
+    } @else if (resume.consommationMoyenne < 4) {
+      <p class="green">Félicitations, votre consommation est faible</p>
+    }
+  }
+
+</article>
+
+<article>
+  <h2>Liste des voyages</h2>
+  @if (loadingVoyages()) {
+    <p role="status" aria-busy="true">Chargement des voyages en cours…</p>
+  } @else if (erreurChargement()) {
+    <p role="alert">Impossible de charger les voyages.</p>
+  } @else {
+    <div class="overflow-auto">
+      <table class="striped">
+        <thead>
+          <tr>
+            <th scope="col">Distance</th>
+            <th scope="col">Consommation pour 100 km</th>
+            <th scope="col">Quantité de CO₂</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let voyage of voyages()">
+            <td>{{ voyage.distanceKm }} km</td>
+            <td>
+              @if (voyage.consommationPour100Km !== null) {
+                {{ voyage.consommationPour100Km | number:'1.0-2' }} L
+              } @else {
+                —
+              }
+            </td>
+            <td>{{ voyage.quantiteCO2 | number:'1.2-2' }} kg</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  }
+
+  <button class="outline" type="button" (click)="genererVoyage()" [disabled]="generationEnCours()"
+          [attr.aria-busy]="generationEnCours()">Générer voyage</button>
+  @if (messageGeneration(); as message) {
+    <p role="status">{{ message }}</p>
+  }
+</article>
+
+<app-carbon-footprint-form></app-carbon-footprint-form>
